@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PERSONAL ORGANIZER</p>
+        <h1>Contact Manager</h1>
+        <p class="subtitle">Keep the people who matter, all in one place.</p>
+      </div>
+      <button class="primary-btn" id="addBtn">＋ Add Contact</button>
+    </header>
+
+    <section class="stats">
+      <div class="stat-card"><span class="stat-icon">👥</span><div><p>Total contacts</p><strong id="totalCount">0</strong></div></div>
+      <div class="stat-card"><span class="stat-icon">⭐</span><div><p>Favorites</p><strong id="favoriteCount">0</strong></div></div>
+    </section>
+
+    <section class="toolbar">
+      <label class="search-box">⌕ <input id="searchInput" type="search" placeholder="Search by name, email or phone..."></label>
+      <select id="filterSelect" aria-label="Filter contacts">
+        <option value="all">All contacts</option>
+        <option value="favorites">Favorites</option>
+      </select>
+    </section>
+
+    <section id="contactGrid" class="contact-grid"></section>
+    <p id="emptyState" class="empty-state">No contacts yet. Select “Add Contact” to get started.</p>
+    <footer>Contact Manager <span>•</span> Your contacts are saved in this browser.</footer>
+  </main>
+
+  <dialog id="contactDialog">
+    <form id="contactForm">
+      <div class="dialog-head">
+        <div><p class="eyebrow">CONTACT DETAILS</p><h2 id="dialogTitle">Add a contact</h2></div>
+        <button type="button" class="close-btn" id="closeBtn" aria-label="Close">×</button>
+      </div>
+      <input type="hidden" id="contactId">
+      <label>Full name<input id="name" type="text" placeholder="e.g. Ananya Rao" required maxlength="60"></label>
+      <label>Email address<input id="email" type="email" placeholder="e.g. ananya@email.com"></label>
+      <label>Phone number<input id="phone" type="tel" placeholder="e.g. 9876543210" required maxlength="20"></label>
+      <label>Category
+        <select id="category"><option>Personal</option><option>Work</option><option>Family</option><option>Friends</option><option>Other</option></select>
+      </label>
+      <label class="favorite-label"><input id="favorite" type="checkbox"> Mark as favorite</label>
+      <div class="form-actions"><button type="button" class="secondary-btn" id="cancelBtn">Cancel</button><button type="submit" class="primary-btn">Save Contact</button></div>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
